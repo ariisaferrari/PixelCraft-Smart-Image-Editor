@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelCraft - Smart Image Editor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.2/css/boxicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css"/>
+</head>
+<body>
+
+  <main class="container disable" role="main">
+    <header>
+      <h1><i class="fa-solid fa-wand-magic-sparkles"></i> PixelCraft Editor</h1>
+      <p class="subtitle">Edit your images with filters, rotation and style</p>
+    </header>
+
+    <div class="wrapper">
+      <aside class="editor-panel" aria-label="Editor Controls">
+
+        <section class="filter">
+          <h2 class="title">🎨 Filters</h2>
+          <div class="options" role="group" aria-label="Filter Options">
+            <button id="brightness" class="active" aria-pressed="true">Brightness</button>
+            <button id="saturation" aria-pressed="false">Saturation</button>
+            <button id="inversion" aria-pressed="false">Inversion</button>
+            <button id="grayscale" aria-pressed="false">Grayscale</button>
+          </div>
+
+          <div class="slider">
+            <div class="filter-info">
+              <span class="name">Brightness</span>
+              <span class="value">100%</span>
+            </div>
+            <input type="range" id="filter-slider" value="100" min="0" max="200" aria-label="Filter Intensity" />
+          </div>
+        </section>
+
+        <section class="rotate">
+          <h2 class="title">🔄 Rotate & Flip</h2>
+          <div class="options" role="group" aria-label="Rotate and Flip">
+            <button id="left" title="Rotate Left" aria-label="Rotate Left">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+            <button id="right" title="Rotate Right" aria-label="Rotate Right">
+              <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button id="horizontal" title="Flip Horizontal" aria-label="Flip Horizontal">
+              <i class="bx bx-reflect-vertical"></i>
+            </button>
+            <button id="vertical" title="Flip Vertical" aria-label="Flip Vertical">
+              <i class="bx bx-reflect-horizontal"></i>
+            </button>
+          </div>
+        </section>
+
+      </aside>
+
+      <section class="preview-img" aria-label="Image Preview">
+        <img src="image-placeholder.svg" alt="Image Preview" id="preview-img" />
+      </section>
+    </div>
+
+    <footer class="controls" aria-label="Editor Actions">
+      <button class="reset-filter" type="button" title="Reset all filters">
+        <i class="fa-solid fa-arrow-rotate-left"></i> Reset Filters
+      </button>
+
+      <div class="row">
+        <input type="file" class="file-input" id="file-input" accept="image/*" hidden />
+        <label for="file-input">
+          <button class="choose-img" type="button" title="Choose Image">
+            <i class="fa-solid fa-upload"></i> Choose Image
+          </button>
+        </label>
+        <button class="save-img" type="button" title="Save Edited Image">
+          <i class="fa-solid fa-download"></i> Save Image
+        </button>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
